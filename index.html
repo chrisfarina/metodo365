@@ -25,6 +25,14 @@ h1,h2,h3{font-family:var(--disp);font-weight:800;text-transform:uppercase;line-h
 .small{font-size:14px;color:var(--mute)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<!-- Meta Pixel -->
+<script>
+!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+fbq('init','1485192187032398');
+fbq('track','PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=1485192187032398&ev=PageView&noscript=1"></noscript>
+<!-- End Meta Pixel -->
 </head>
 <body>
 
@@ -245,5 +253,16 @@ footer b{color:var(--paper);font-family:var(--disp);letter-spacing:.06em;text-tr
   <span>Pagamento processado pela Kiwify.</span>
 </div></footer>
 
+<script>
+(function(){
+  var qs=new URLSearchParams(location.search), keep=new URLSearchParams();
+  qs.forEach(function(v,k){ if(/^utm_/i.test(k)||k==='src'||k==='sck') keep.append(k,v); });
+  var extra=keep.toString();
+  document.querySelectorAll('a[href*="pay.kiwify.com.br"]').forEach(function(a){
+    if(extra){ a.href=a.href+(a.href.indexOf('?')>-1?'&':'?')+extra; }
+    a.addEventListener('click',function(){ try{ fbq('track','InitiateCheckout'); }catch(e){} });
+  });
+})();
+</script>
 </body>
 </html>
